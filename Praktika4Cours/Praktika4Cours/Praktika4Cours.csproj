@@ -1,0 +1,285 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{10898394-ED7E-4F88-9625-93BE847B805D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Praktika4Cours</RootNamespace>
+    <AssemblyName>Praktika4Cours</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="chistka_praktikaDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>chistka_praktikaDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FormAccess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAccess.Designer.cs">
+      <DependentUpon>FormAccess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormAuth.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAuth.Designer.cs">
+      <DependentUpon>FormAuth.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormCreateOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormCreateOrder.Designer.cs">
+      <DependentUpon>FormCreateOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormEmp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormEmp.Designer.cs">
+      <DependentUpon>FormEmp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormEmployees.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormEmployees.Designer.cs">
+      <DependentUpon>FormEmployees.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManager.Designer.cs">
+      <DependentUpon>FormManager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManagerAdd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManagerAdd.Designer.cs">
+      <DependentUpon>FormManagerAdd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManagerControlMaterial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManagerControlMaterial.Designer.cs">
+      <DependentUpon>FormManagerControlMaterial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManagerControlPartners.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManagerControlPartners.Designer.cs">
+      <DependentUpon>FormManagerControlPartners.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManagerEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManagerEdit.Designer.cs">
+      <DependentUpon>FormManagerEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormManagerOrder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormManagerOrder.Designer.cs">
+      <DependentUpon>FormManagerOrder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormMaterial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMaterial.Designer.cs">
+      <DependentUpon>FormMaterial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormMaterialHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMaterialHistory.Designer.cs">
+      <DependentUpon>FormMaterialHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormMove.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMove.Designer.cs">
+      <DependentUpon>FormMove.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormPartner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPartner.Designer.cs">
+      <DependentUpon>FormPartner.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormProizvodEmp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormProizvodEmp.Designer.cs">
+      <DependentUpon>FormProizvodEmp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormRatingHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormRatingHistory.Designer.cs">
+      <DependentUpon>FormRatingHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSkald.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSkald.Designer.cs">
+      <DependentUpon>FormSkald.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSuppliers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSuppliers.Designer.cs">
+      <DependentUpon>FormSuppliers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSupply.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSupply.Designer.cs">
+      <DependentUpon>FormSupply.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormSupplyHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormSupplyHistory.Designer.cs">
+      <DependentUpon>FormSupplyHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FormAccess.resx">
+      <DependentUpon>FormAccess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormAuth.resx">
+      <DependentUpon>FormAuth.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormCreateOrder.resx">
+      <DependentUpon>FormCreateOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormEmp.resx">
+      <DependentUpon>FormEmp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormEmployees.resx">
+      <DependentUpon>FormEmployees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManager.resx">
+      <DependentUpon>FormManager.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManagerAdd.resx">
+      <DependentUpon>FormManagerAdd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManagerControlMaterial.resx">
+      <DependentUpon>FormManagerControlMaterial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManagerControlPartners.resx">
+      <DependentUpon>FormManagerControlPartners.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManagerEdit.resx">
+      <DependentUpon>FormManagerEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormManagerOrder.resx">
+      <DependentUpon>FormManagerOrder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMaterial.resx">
+      <DependentUpon>FormMaterial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMaterialHistory.resx">
+      <DependentUpon>FormMaterialHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMove.resx">
+      <DependentUpon>FormMove.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPartner.resx">
+      <DependentUpon>FormPartner.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormProizvodEmp.resx">
+      <DependentUpon>FormProizvodEmp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormRatingHistory.resx">
+      <DependentUpon>FormRatingHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSkald.resx">
+      <DependentUpon>FormSkald.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSuppliers.resx">
+      <DependentUpon>FormSuppliers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSupply.resx">
+      <DependentUpon>FormSupply.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormSupplyHistory.resx">
+      <DependentUpon>FormSupplyHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="chistka_praktikaDataSet.xsc">
+      <DependentUpon>chistka_praktikaDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="chistka_praktikaDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>chistka_praktikaDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="chistka_praktikaDataSet.xss">
+      <DependentUpon>chistka_praktikaDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ClassLibraryCheckMaterials\ClassLibraryCheckMaterials.csproj">
+      <Project>{a683bc0a-dafa-442a-9a7e-d357a985d14e}</Project>
+      <Name>ClassLibraryCheckMaterials</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

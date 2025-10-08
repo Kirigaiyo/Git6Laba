@@ -1,0 +1,6 @@
+C:\Users\Kirigaiyo\Desktop\Praktika4Cours\ClassLibraryCheckMaterials\bin\Debug\ClassLibraryCheckMaterials.dll
+C:\Users\Kirigaiyo\Desktop\Praktika4Cours\ClassLibraryCheckMaterials\bin\Debug\ClassLibraryCheckMaterials.pdb
+C:\Users\Kirigaiyo\Desktop\Praktika4Cours\ClassLibraryCheckMaterials\obj\Debug\ClassLibraryCheckMaterials.csproj.AssemblyReference.cache
+C:\Users\Kirigaiyo\Desktop\Praktika4Cours\ClassLibraryCheckMaterials\obj\Debug\ClassLibraryCheckMaterials.csproj.CoreCompileInputs.cache
+C:\Users\Kirigaiyo\Desktop\Praktika4Cours\ClassLibraryCheckMaterials\obj\Debug\ClassLibraryCheckMaterials.dll
+C:\Users\Kirigaiyo\Desktop\Praktika4Cours\ClassLibraryCheckMaterials\obj\Debug\ClassLibraryCheckMaterials.pdb

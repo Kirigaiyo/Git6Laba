@@ -1,0 +1,267 @@
+Сеня, [07.10.2025 9:33]
+-- 1. Сотрудники (создаем первой, так как на неё ссылаются другие)
+CREATE TABLE Сотрудники (
+    ID_Сотрудника INT IDENTITY(1,1) PRIMARY KEY,
+    ФИО NVARCHAR(150) NOT NULL,
+    Дата_рождения DATE NOT NULL,
+    Паспортные_данные NVARCHAR(100) NOT NULL,
+    Банковские_реквизиты NVARCHAR(500),
+    Должность NVARCHAR(100) NOT NULL,
+    Состояние_здоровья NVARCHAR(200) -- для допуска к работе с химическими веществами
+);
+
+-- 2. Менеджеры (являются подмножеством сотрудников)
+CREATE TABLE Менеджеры (
+    ID_Менеджера INT PRIMARY KEY,
+    
+    CONSTRAINT FK_Менеджеры_Сотрудники 
+        FOREIGN KEY (ID_Менеджера) REFERENCES Сотрудники(ID_Сотрудника)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 3. Партнеры (создаем перед таблицами, которые на неё ссылаются)
+CREATE TABLE Партнеры (
+    ID_Партнера INT IDENTITY(1,1) PRIMARY KEY,
+    Тип NVARCHAR(50) NOT NULL, -- розничный пункт, корпоративный клиент
+    Наименование NVARCHAR(200) NOT NULL,
+    Юридический_адрес NVARCHAR(500) NOT NULL,
+    ИНН NVARCHAR(12) NOT NULL,
+    ФИО_руководителя NVARCHAR(150) NOT NULL,
+    Телефон NVARCHAR(20) NOT NULL,
+    Email NVARCHAR(100) NOT NULL,
+    Логотип NVARCHAR(500),
+    Рейтинг DECIMAL(3,2) DEFAULT 0.00,
+    Адреса_пунктов NVARCHAR(2000) -- адреса пунктов (уникальные, оставляем строкой)
+);
+
+-- 4. Пользователи (теперь можем создать, так как Партнеры уже существует)
+CREATE TABLE Пользователи (
+    ID_Пользователя INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Партнера INT NULL,
+    Логин NVARCHAR(50) NOT NULL UNIQUE,
+    Хеш_пароля NVARCHAR(255) NOT NULL,
+    Роль NVARCHAR(50) NOT NULL,
+  ID_Менеджера INT NULL
+    
+    CONSTRAINT FK_Пользователи_Партнеры 
+        FOREIGN KEY (ID_Партнера) REFERENCES Партнеры(ID_Партнера)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT FK_Пользователи_Менеджеры 
+        FOREIGN KEY (ID_Менеджера) REFERENCES Менеджеры(ID_Менеджера)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 5. История оказанных услуг партнерам
+CREATE TABLE История_оказанных_услуг (
+    ID_Записи INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Партнера INT NOT NULL,
+    Дата_услуги DATE NOT NULL,
+    Описание_услуги NVARCHAR(500) NOT NULL,
+    Сумма_услуги DECIMAL(10,2) NOT NULL,
+    
+    CONSTRAINT FK_История_услуг_Партнеры 
+        FOREIGN KEY (ID_Партнера) REFERENCES Партнеры(ID_Партнера)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 6. История изменений рейтинга
+CREATE TABLE История_изменений_рейтинга (
+    ID_Записи INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Партнера INT NOT NULL,
+    Старый_рейтинг DECIMAL(3,2),
+    Новый_рейтинг DECIMAL(3,2) NOT NULL,
+    Дата_изменения DATETIME2 DEFAULT GETDATE(),
+    Причина_изменения NVARCHAR(500),
+    
+    CONSTRAINT FK_История_рейтинга_Партнеры 
+        FOREIGN KEY (ID_Партнера) REFERENCES Партнеры(ID_Партнера)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 7. Поставщики
+CREATE TABLE Поставщики (
+    ID_Поставщика INT IDENTITY(1,1) PRIMARY KEY,
+    Тип NVARCHAR(50) NOT NULL, -- химия, упаковка, оборудование
+    Наименование NVARCHAR(200) NOT NULL,
+    ИНН NVARCHAR(12) NOT NULL
+);
+
+-- 8. История поставок материалов
+CREATE TABLE История_поставок_материалов (
+    ID_Записи INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Поставщика INT NOT NULL,
+    Дата_поставки DATE NOT NULL,
+    Описание_поставки NVARCHAR(500) NOT NULL,
+    Количество DECIMAL(10,3),
+    Стоимость DECIMAL(10,2),
+    
+    CONSTRAINT FK_История_поставок_Поставщики 
+        FOREIGN KEY (ID_Поставщика) REFERENCES Поставщики(ID_Поставщика)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+Сеня, [07.10.2025 9:33]
+-- 9. Материалы (расходные средства)
+CREATE TABLE Материалы (
+    ID_Материала INT IDENTITY(1,1) PRIMARY KEY,
+    Тип NVARCHAR(100) NOT NULL, -- моющее средство, растворитель, отбеливатель, пакеты, теги-ярлыки
+    Наименование NVARCHAR(200) NOT NULL,
+    ID_Поставщика INT NOT NULL,
+    Количество_в_упаковке DECIMAL(10,3) NOT NULL,
+    Единица_измерения NVARCHAR(20) NOT NULL, -- литры, кг, штуки
+    Описание NVARCHAR(500),
+    Изображение NVARCHAR(500),
+    Стоимость DECIMAL(10,2) NOT NULL,
+    Количество_на_складе DECIMAL(10,3) DEFAULT 0,
+    Минимальный_запас DECIMAL(10,3) DEFAULT 0,
+    
+    CONSTRAINT FK_Материалы_Поставщики 
+        FOREIGN KEY (ID_Поставщика) REFERENCES Поставщики(ID_Поставщика)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 10. История изменений количества материалов
+CREATE TABLE История_изменений_количества (
+    ID_Записи INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Материала INT NOT NULL,
+    Дата_изменения DATETIME2 DEFAULT GETDATE(),
+    Старое_количество DECIMAL(10,3),
+    Новое_количество DECIMAL(10,3) NOT NULL,
+    Причина_изменения NVARCHAR(500),
+    
+    CONSTRAINT FK_История_количества_Материалы 
+        FOREIGN KEY (ID_Материала) REFERENCES Материалы(ID_Материала)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 11. Услуги
+CREATE TABLE Услуги (
+    ID_Услуги INT IDENTITY(1,1) PRIMARY KEY,
+    Код_услуги NVARCHAR(20) NOT NULL,
+    Тип NVARCHAR(50) NOT NULL, -- стирка, химчистка, ремонт
+    Наименование NVARCHAR(200) NOT NULL,
+    Описание NVARCHAR(500),
+    Изображение NVARCHAR(500), -- например, иконка
+    Минимальная_стоимость_для_партнера DECIMAL(10,2) NOT NULL,
+    Норма_времени_на_выполнение DECIMAL(5,2) NOT NULL,
+    Себестоимость_расчетная DECIMAL(10,2) DEFAULT 0.00,
+    Номер_цеха INT,
+    Количество_персонала_на_выполнение INT DEFAULT 1
+);
+
+-- 12. Необходимые материалы для услуг
+CREATE TABLE Необходимые_материалы (
+    ID_Записи INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Услуги INT NOT NULL,
+    ID_Материала INT NOT NULL,
+    Норма_расхода DECIMAL(10,3) NOT NULL,
+    
+    CONSTRAINT FK_Необходимые_материалы_Услуги 
+        FOREIGN KEY (ID_Услуги) REFERENCES Услуги(ID_Услуги)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT FK_Необходимые_материалы_Материалы 
+        FOREIGN KEY (ID_Материала) REFERENCES Материалы(ID_Материала)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 13. Заказы (Заявки) - основная информация
+CREATE TABLE Заказы (
+    ID_Заказа INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Партнера INT NOT NULL,
+    ID_Менеджера INT NOT NULL,
+    Предоплата DECIMAL(12,2) DEFAULT 0.00,
+    Дата_предоплаты DATETIME2,
+    Полная_оплата DECIMAL(12,2) DEFAULT 0.00,
+    Способ_получения NVARCHAR(20), -- доставка или самовывоз
+    Качество_проверено BIT DEFAULT 0,
+    Статус NVARCHAR(50) DEFAULT 'Создан',
+    
+    CONSTRAINT FK_Заказы_Партнеры 
+        FOREIGN KEY (ID_Партнера) REFERENCES Партнеры(ID_Партнера)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT FK_Заказы_Менеджеры 
+        FOREIGN KEY (ID_Менеджера) REFERENCES Менеджеры(ID_Менеджера)
+        ON DELETE NO ACTION ON UPDATE CASCADE
+);
+
+-- 14. Список услуг в заказе
+CREATE TABLE Список_услуг_заказа (
+    ID_Записи INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Заказа INT NOT NULL,
+    ID_Услуги INT NOT NULL,
+    Количество INT NOT NULL,
+    Стоимость DECIMAL(10,2) NOT NULL,
+    Срок_выполнения DATE,
+    
+    CONSTRAINT FK_Список_услуг_Заказы 
+        FOREIGN KEY (ID_Заказа) REFERENCES Заказы(ID_Заказа)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT FK_Список_услуг_Услуги 
+        FOREIGN KEY (ID_Услуги) REFERENCES Услуги(ID_Услуги)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+Сеня, [07.10.2025 9:33]
+-- 15. Производственный персонал (подмножество сотрудников)
+CREATE TABLE Производственный_персонал (
+    ID_Сотрудника INT PRIMARY KEY,
+    Допуск_стиральные_машины BIT DEFAULT 0,
+    Допуск_машины_химчистки BIT DEFAULT 0,
+    Допуск_утюги BIT DEFAULT 0,
+    Допуск_катки BIT DEFAULT 0,
+    
+    CONSTRAINT FK_Производственный_Сотрудники 
+        FOREIGN KEY (ID_Сотрудника) REFERENCES Сотрудники(ID_Сотрудника)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 16. Технолог производства (подмножество сотрудников)
+CREATE TABLE Технолог_производства (
+    ID_Технолога INT PRIMARY KEY,
+    
+    CONSTRAINT FK_Технолог_Сотрудники 
+        FOREIGN KEY (ID_Технолога) REFERENCES Сотрудники(ID_Сотрудника)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 17. Карты доступа сотрудников
+CREATE TABLE Карты_доступа (
+    ID_Карты INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Сотрудника INT NOT NULL,
+    Номер_карты NVARCHAR(50) NOT NULL,
+    Активна BIT DEFAULT 1,
+    
+    CONSTRAINT FK_Карты_Сотрудники 
+        FOREIGN KEY (ID_Сотрудника) REFERENCES Сотрудники(ID_Сотрудника)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 18. Данные о перемещении сотрудников (от системы турникетов)
+CREATE TABLE Данные_перемещений (
+    ID_Перемещения INT IDENTITY(1,1) PRIMARY KEY,
+    ID_Карты INT NOT NULL,
+    Время_прохода DATETIME2 DEFAULT GETDATE(),
+    Помещение NVARCHAR(100), -- производственное или складское помещение
+    
+    CONSTRAINT FK_Перемещения_Карты 
+        FOREIGN KEY (ID_Карты) REFERENCES Карты_доступа(ID_Карты)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 19. Складские операции
+CREATE TABLE Складские_операции (
+    ID_Операции INT IDENTITY(1,1) PRIMARY KEY,
+    Тип_операции NVARCHAR(50) NOT NULL, -- поступление, резервирование, отпуск, списание, прием_готовых, выдача
+    ID_Материала INT,
+    ID_Заказа INT,
+    Количество DECIMAL(10,3),
+    Дата_операции DATETIME2 DEFAULT GETDATE(),
+    Описание NVARCHAR(500),
+    
+    CONSTRAINT FK_Складские_Материалы 
+        FOREIGN KEY (ID_Материала) REFERENCES Материалы(ID_Материала)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT FK_Складские_Заказы 
+        FOREIGN KEY (ID_Заказа) REFERENCES Заказы(ID_Заказа)
+        ON DELETE SET NULL ON UPDATE CASCADE
+);
